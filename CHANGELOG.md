@@ -14,6 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Removed
 
+- Update documentation and remove obsolete files
+  - Remove outdated architecture and integration documentation
+  - Delete decision register and ownership recommendation files
+  - Update contributing guidelines for clarity
+
 ### Fixed
 
 - Update plans now report the actual built module version (including any prerelease label, from `project.json`) in `PmuVersion` instead of the hardcoded `0.1.0-preview`; outside the built module it reports `unknown`.
