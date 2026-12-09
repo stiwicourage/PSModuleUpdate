@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Promote the module to the stable `1.0.0` version. The public cmdlets and
+  `project.json` settings are now considered a stable API; breaking changes
+  require a new major version instead of a minor version.
 - Add the `Rerun when runner not acquired` workflow, which reruns a failed
   `Run platform matrix` run (at most three attempts) only when every
   unsuccessful lane was cancelled before GitHub assigned a hosted runner, for

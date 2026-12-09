@@ -12,6 +12,9 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Changed
 
+- PSModuleUpdate is now a stable 1.0.0 release. The public cmdlets and
+  `project.json` settings are now considered a stable API: breaking changes
+  only arrive in a new major version. No migration is needed from 0.3.1.
 - Contributor CI uses the latest released shared `powershell-ci` workflows.
   Public commands and installation behavior are unchanged.
 
