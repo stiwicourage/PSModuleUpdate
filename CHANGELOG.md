@@ -13,6 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Add the `Rerun when runner not acquired` workflow, which reruns a failed
+  `Run platform matrix` run (at most three attempts) only when every
+  unsuccessful lane was cancelled before GitHub assigned a hosted runner, for
+  example during macOS ARM64 capacity shortages. Real test or gate failures are
+  never rerun, and the gate still requires all lanes. The workflow runs from
+  the default branch only.
 - Pin the shared `powershell-ci` test, security and publish workflows to
   release `0.8.3` instead of `0.5.0` (grouped Dependabot updates #11, #12 and
   #13). Local platform lanes and module behavior are unchanged.

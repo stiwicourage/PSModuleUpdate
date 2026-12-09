@@ -1,0 +1,32 @@
+name: Rerun when runner not acquired
+
+# Reruns "Run platform matrix" when GitHub never assigned a hosted runner (for
+# example macOS ARM64 capacity shortages). Any other failure is left untouched,
+# and the attempt limit keeps a persistent problem visible as a failed run.
+
+on:
+  workflow_run:
+    workflows: ["Run platform matrix"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  rerun:
+    name: rerun
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Rerun the run when no runner was acquired
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: ./scripts/build/ci/Invoke-CiRunnerUnacquiredRerun.ps1 -RunId $env:RUN_ID -RunAttempt $env:RUN_ATTEMPT
