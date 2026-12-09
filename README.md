@@ -279,6 +279,10 @@ the strategy does not implement infrastructure or expand tested-platform claims.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the local quality loop, test layout,
 platform CI lanes, shared `powershell-ci` usage and agent-assisted workflow.
 
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 PSModuleUpdate is released under the [MIT License](LICENSE).

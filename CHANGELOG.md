@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Add the MIT `LICENSE` and complete package metadata in `project.json`:
   gallery tags, `ProjectUri` and `LicenseUri`.
+- Add a `SECURITY.md` policy describing supported versions and private
+  vulnerability reporting through GitHub.
+- Add GitHub issue forms for bug reports and feature requests. Blank issues
+  are disabled, and security reports are routed to private vulnerability
+  reporting.
 
 ### Changed
 
