@@ -7,6 +7,20 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.0] - 2026-12-09
+
+### Added
+
 - PSModuleUpdate is now licensed under the MIT License. The package lists its
   license, project site and search tags in the gallery.
 
@@ -18,17 +32,11 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 - Contributor CI uses the latest released shared `powershell-ci` workflows.
   Public commands and installation behavior are unchanged.
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - Updating a module through another module's self-update, such as
   `nova update`, no longer fails with "requires the current built PMU module
   instance".
-
-### Security
 
 ## [0.3.1] - 2026-11-22
 
@@ -121,7 +129,8 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
   Results distinguish active, installed and target versions and indicate when a
   restart is required.
 
-[Unreleased]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.1...HEAD
+[Unreleased]: https://github.com/stiwicourage/PSModuleUpdate/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.1...1.0.0
 [0.3.1]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.1.0...0.2.0

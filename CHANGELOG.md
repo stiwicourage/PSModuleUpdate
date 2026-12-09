@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.0] - 2026-12-09
+
+### Added
+
 - Add the MIT `LICENSE` and complete package metadata in `project.json`:
   gallery tags, `ProjectUri` and `LicenseUri`.
 - Add a `SECURITY.md` policy describing supported versions and private
@@ -35,18 +49,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Trim 0.3.0 release notes that repeated 0.1.0 and 0.2.0 items, and summarize
   0.3.1 in `RELEASE_NOTE.md`.
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - Fix installation and manifest inspection failing with "requires the current
   built PMU module instance" when PSModuleUpdate is imported by another module,
   for example during `nova update`. PMU now resolves its own module path
   through `Get-PMUModulePath` instead of a global `Get-Module` lookup.
-
-### Security
 
 ## [0.3.1] - 2026-11-22
 
@@ -196,7 +204,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   so NovaModuleTools is discoverable for CI and changelog validation, with
   ownership-validated cleanup even after a failed consumer step.
 
-[Unreleased]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.1...HEAD
+[Unreleased]: https://github.com/stiwicourage/PSModuleUpdate/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.1...1.0.0
 [0.3.1]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.1.0...0.2.0
