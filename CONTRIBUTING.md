@@ -2,7 +2,7 @@
 
 Thank you for contributing. Keep changes small, reviewable, and easy to validate.
 
-The unreleased native-update transition is not covered by historical G-4A3
+The native-update implementation is not covered by historical G-4A3
 acceptance. Read the [current qualification and native provider scope](docs/architecture/TESTING.md#native-update-transition)
 before changing its provider, lifecycle tests, or release requirements.
 
@@ -107,13 +107,9 @@ existing build-validation and publisher exceptions differ. Shared defaults
 control analyzer rules, analysis, coverage artifact names, and review severity.
 The existing settings file still belongs to local `run.ps1` validation.
 
-During validation only PSModuleUpdate uses `@develop`. GerberCore and
-SemanticRelease retain `@0.1.1`, including GerberCore's direct install-action
-reference; Gerber.AzureDevOps retains its existing `@0.1.0`. Record the resolved
-shared commit alongside each tested consumer revision. After a separately
-authorized upstream release,
-switch PSModuleUpdate to its actual tag and requalify; an outer tag does not
-freeze shared actions that still reference `@develop`.
+PSModuleUpdate pins a released `powershell-ci` tag, and Dependabot proposes
+grouped updates to the newest tag. Requalify the callers after each tag update
+and record the tag alongside each tested revision.
 
 Workflow policy tests distinguish the platform matrix from the other workflows.
 `Run-Platform-Matrix.yml` retains full-SHA action pins, fixed runner labels, read-only permissions,

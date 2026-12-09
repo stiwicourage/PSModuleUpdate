@@ -8,13 +8,26 @@ PowerShell module management. Consumers may reference it through
 PMU can update another installed module even when that target does not depend
 on PMU or contain any PMU-specific code.
 
+## Installation
+
+PSModuleUpdate requires PowerShell 7.4 or later and is published to the
+PowerShell Gallery:
+
+```powershell
+Install-PSResource -Name PSModuleUpdate -Repository PSGallery
+```
+
+Add `-Prerelease` to install the latest preview release instead. Installing
+PSModuleUpdate also installs its `Microsoft.PowerShell.PSResourceGet` 1.2.0
+dependency.
+
 ## Plan and install an update
 
 PSModuleUpdate separates read-only discovery from an explicitly approved
 installation. It targets PowerShell 7.4+ and uses
 `Microsoft.PowerShell.PSResourceGet` 1.2.0 for discovery and declares that exact
-version as a module dependency. The unreleased update implementation uses
-PowerShellGet 2.2.5 and PackageManagement 1.4.8.1 for staging and native
+version as a module dependency. The update implementation uses the in-box
+PowerShellGet 2.2.5 and PackageManagement 1.4.8.1 shipped with PowerShell for staging and native
 `Update-Module` for managed installations. An explicit unmanaged-installation
 opt-in uses exact-version `Install-Module`, with Force only for a target-directory
 collision. It never
@@ -261,66 +274,15 @@ Further platform/environment qualification is a separate phase described in
 the proposed [cross-platform testing strategy](docs/architecture/CROSS_PLATFORM_TESTING.md);
 the strategy does not implement infrastructure or expand tested-platform claims.
 
-## Agentic Copilot workflow
+## Contributing
 
-Follow this workflow when working with Copilot in this repository.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local quality loop, test layout,
+platform CI lanes, shared `powershell-ci` usage and agent-assisted workflow.
 
-1. **Design**
-    - Start with `/agent architect`, `.github/agents/architect.agent.md`, and `.github/prompts/design-change.prompt.md` to scope the change before implementation.
-2. **Implement**
-    - Use `/agent powershell-developer`, `.github/agents/powershell-developer.agent.md`, and `.github/prompts/implement-issue.prompt.md` when the change is already scoped.
-    - If the work is mainly about tests or coverage, use `/agent test-engineer`, `.github/agents/test-engineer.agent.md`, and `.github/prompts/improve-test-coverage.prompt.md`.
-3. **Review**
-    - Use `/agent reviewer`, `.github/agents/reviewer.agent.md`, and `.github/prompts/review-change.prompt.md` before handoff or pull request review.
-4. **Prepare release**
-    - Use `/agent release-manager`, `.github/agents/release-manager.agent.md`, and `.github/prompts/prepare-release.prompt.md` when preparing the pull request summary and release-facing follow-up.
+## Security
 
-## Nova project expectations
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
-Tests, coverage, security analysis, and publishing reuse
-[powershell-ci](https://github.com/stiwicourage/powershell-ci). The callers request
-isolated dependencies and exact Pester 5.7.1; `project.json` continues to require
-PSResourceGet 1.2.0 and source coverage of at least 95%. Local validation still
-uses `run.ps1`; the six-lane platform matrix and its evidence gate remain owned
-by this repository.
+## License
 
-All four shared-CI module consumers use the same test, publish, security, and
-daily Dependabot convention (without the release cooldown for `powershell-ci`), with PSScriptAnalyzer pinned to 1.25.0 and both
-release documents validated. PMU adds only its isolated-dependency and Pester
-requirements. Shared defaults own analysis and coverage artifact configuration.
-
-All consumers pin a released `powershell-ci` tag, and Dependabot proposes
-grouped updates to the newest tag.
-The shared changes must remain compatible with those tagged callers.
-PSModuleUpdate moves to a released version tag only after it exists and the
-shared changes are qualified.
-Publishing follows GerberCore's stable/prerelease flow and moves both release
-documents; CI migration does not itself authorize publishing or branch mutation.
-
-- Use Nova commands and `project.json` for build, test, package, and release behavior.
-- Treat `project.json` `Manifest.PowerShellHostVersion` as the compatibility target for PowerShell code, tests, and examples. If it is `5.1`, do not introduce PowerShell 7.x-only features.
-- Keep local quality checks ordered as ScriptAnalyzer first, then `Invoke-NovaBuild`, then `Invoke-NovaTest`, then `Test-NovaBuild` when your project defines both test flows.
-- Use `Invoke-NovaTest` for unit validation and `Test-NovaBuild` for build-validation integration runs. Do not validate with direct `Invoke-Pester`, because it can bypass Nova's build/import/StrictMode flow and disagree with later user-visible test runs.
-- Keep public command unit coverage in `tests/public/<Command>.Tests.ps1` and keep per-command integration ownership in `tests/public/<Command>.Integration.Tests.ps1` when built-module behavior itself needs validation.
-- For destructive or environment-coupled public commands, prefer safe `-WhatIf` integration coverage when that still proves `ShouldProcess` wiring and command behavior.
-- If the repository quality loop or `Invoke-ScriptAnalyzerCI.ps1` reports ScriptAnalyzer findings, fix them before review or handoff.
-- Follow `.github/instructions/psscriptanalyzer.instructions.md` as the ScriptAnalyzer workflow source of truth. Prefer `./scripts/build/Invoke-ScriptAnalyzerCI.ps1` and the repository quality loop, when present, and use direct `Invoke-ScriptAnalyzer` only for focused local checks that reuse the repo-approved settings.
-- Keep one externally called function per file and match the file name to that function. Public files own one command each; private files may keep extra related functions only as same-file top-level support helpers, and PowerShell functions must not declare nested functions inside their bodies.
-- Follow `.github/instructions/code-quality-matrix.instructions.md` as the best-effort maintainability guidance for source/helper scripts, and `.github/instructions/testing-policy.instructions.md` for test design. These guide agents and reviewers in this generated project.
-- Generate valid PlatyPS help under `docs/PSModuleUpdate/en-US/` whenever command help changes. Use `New-MarkdownCommandHelp`, `Update-MarkdownCommandHelp`, and `Test-MarkdownCommandHelp` instead of hand-writing the help structure.
-- Every new public entry point must add its matching help file in the same change.
-- Make every changed or generated text file end immediately after exactly one newline terminator; do not leave a blank spacer line at the bottom. Use `pwsh -NoLogo -NoProfile -File ./scripts/build/Test-TextFileFormatting.ps1` for a focused check, and keep `tests/TextFileFormatting.Tests.ps1` passing when the project uses Pester.
-- Do not exclude or suppress PSScriptAnalyzer rules; fix analyzer findings in the code.
-- Do not hand-create module `.psm1` or module `.psd1` files in source; Nova generates them under `dist/PSModuleUpdate/`.
-- Add PlatyPS-compatible help under `docs/PSModuleUpdate/en-US/` when public commands or public classes change.
-- Keep tests mirrored to source files: every new or changed `src/**/*.ps1` file should have one focused `.Tests.ps1` file, for example `src/private/foo/Get-Thing.ps1` -> `tests/private/foo/Get-Thing.Tests.ps1`.
-- For public commands, the mirrored unit-test owner is `tests/public/<Command>.Tests.ps1`; add `tests/public/<Command>.Integration.Tests.ps1` when the built public command behavior itself needs integration coverage.
-- Put shared test setup in `tests/TestHelpers/` or a test-support file instead of grouping unrelated source coverage into broad catch-all tests.
-
-## Start here
-
-Use this repository as the starting point for your module.
-
-- Review `README.md`, `CONTRIBUTING.md`, and `.github/copilot-instructions.md`.
-- Use `Invoke-NovaBuild` / `% nova build` to produce the first local build.
-- Use `Invoke-NovaTest` / `% nova test` for unit tests and `Test-NovaBuild` / `% nova test --build` for build-validation integration tests before opening a pull request.
+PSModuleUpdate is released under the [MIT License](LICENSE).

@@ -1,6 +1,7 @@
 BeforeAll {
     $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     $workflowDirectory = Join-Path $root '.github/workflows'
+    $script:workflowDirectory = $workflowDirectory
     $script:workflowFile = @(Get-ChildItem -LiteralPath $workflowDirectory -Filter '*.yml' -File)
     $script:ci = Get-Content -LiteralPath (Join-Path $workflowDirectory 'Run-Platform-Matrix.yml') -Raw
     $script:publish = Get-Content -LiteralPath (Join-Path $workflowDirectory 'Publish.yml') -Raw
@@ -86,5 +87,17 @@ Describe 'CI workflow security and gate policy' -Tag 'BuildTooling', 'WorkflowPo
         $download = [regex]::Match($script:ci, '(?ms)^      - name: Download lane manifests\r?\n.*?(?=^      - name:|\z)').Value
         $download | Should -Not -BeNullOrEmpty
         $download | Should -Not -Match 'continue-on-error:\s*true'
+    }
+
+    It 'limits the runner-not-acquired rerun workflow to rerunning failed matrix runs from trusted code' {
+        $rerun = Get-Content -LiteralPath (Join-Path $script:workflowDirectory 'Rerun-Unacquired-Runner.yml') -Raw
+        $rerun | Should -Match 'workflows:\s*\["Run platform matrix"\]'
+        $rerun | Should -Match "workflow_run\.conclusion == 'failure'"
+        $rerun | Should -Match '(?m)^permissions:\s*\r?\n\s+actions: write\s*\r?\n\s+contents: read\s*$'
+        $rerun | Should -Not -Match '\$\{\{\s*secrets\.'
+        $rerun | Should -Not -Match 'ref:\s*\$\{\{'
+        foreach ($reference in [regex]::Matches($rerun, '(?m)^\s*(?:-\s*)?uses:\s*(\S+)') | ForEach-Object { $_.Groups[1].Value }) {
+            $reference | Should -Match '@[0-9a-f]{40}$'
+        }
     }
 }

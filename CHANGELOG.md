@@ -8,13 +8,43 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Add the MIT `LICENSE` and complete package metadata in `project.json`:
+  gallery tags, `ProjectUri` and `LicenseUri`.
+- Add a `SECURITY.md` policy describing supported versions and private
+  vulnerability reporting through GitHub.
+- Add GitHub issue forms for bug reports and feature requests. Blank issues
+  are disabled, and security reports are routed to private vulnerability
+  reporting.
+
 ### Changed
+
+- Promote the module to the stable `1.0.0` version. The public cmdlets and
+  `project.json` settings are now considered a stable API; breaking changes
+  require a new major version instead of a minor version.
+- Add the `Rerun when runner not acquired` workflow, which reruns a failed
+  `Run platform matrix` run (at most three attempts) only when every
+  unsuccessful lane was cancelled before GitHub assigned a hosted runner, for
+  example during macOS ARM64 capacity shortages. Real test or gate failures are
+  never rerun, and the gate still requires all lanes. The workflow runs from
+  the default branch only.
+- Pin the shared `powershell-ci` test, security and publish workflows to
+  release `0.8.3` instead of `0.5.0` (grouped Dependabot updates #11, #12 and
+  #13). Local platform lanes and module behavior are unchanged.
+- Remove scaffold-only README sections, add installation instructions and keep
+  the contributor workflow guidance in `CONTRIBUTING.md`.
+- Trim 0.3.0 release notes that repeated 0.1.0 and 0.2.0 items, and summarize
+  0.3.1 in `RELEASE_NOTE.md`.
 
 ### Deprecated
 
 ### Removed
 
 ### Fixed
+
+- Fix installation and manifest inspection failing with "requires the current
+  built PMU module instance" when PSModuleUpdate is imported by another module,
+  for example during `nova update`. PMU now resolves its own module path
+  through `Get-PMUModulePath` instead of a global `Get-Module` lookup.
 
 ### Security
 

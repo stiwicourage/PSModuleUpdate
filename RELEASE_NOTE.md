@@ -7,7 +7,16 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Added
 
+- PSModuleUpdate is now licensed under the MIT License. The package lists its
+  license, project site and search tags in the gallery.
+
 ### Changed
+
+- PSModuleUpdate is now a stable 1.0.0 release. The public cmdlets and
+  `project.json` settings are now considered a stable API: breaking changes
+  only arrive in a new major version. No migration is needed from 0.3.1.
+- Contributor CI uses the latest released shared `powershell-ci` workflows.
+  Public commands and installation behavior are unchanged.
 
 ### Deprecated
 
@@ -15,9 +24,22 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Fixed
 
+- Updating a module through another module's self-update, such as
+  `nova update`, no longer fails with "requires the current built PMU module
+  instance".
+
 ### Security
 
 ## [0.3.1] - 2026-11-22
+
+### Changed
+
+- Contributor dependency updates for the shared CI workflows are proposed daily.
+  Public commands and installation behavior are unchanged.
+
+### Fixed
+
+- The release documents no longer end with an extra blank line.
 
 ## [0.3.0] - 2026-11-16
 
@@ -32,16 +54,6 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
   PrivateData without loading or running the target. Installation rejects
   manifest content changed after inspection, even under the same version;
   obtain a fresh plan to approve different content.
-- Plan module updates with `Get-PSModuleUpdate`, preview them with
-  `Install-PSModuleUpdate -WhatIf`, and explicitly approve installation.
-- Update independent installed modules without embedding PMU or requiring a PMU
-  dependency in each target. Choose a repository name or URI and supply optional
-  credentials separately for planning and installation.
-- Select CurrentUser or AllUsers and stable or prerelease releases through the
-  update policy. PMU never silently changes scope or elevates privileges.
-- Same-base prerelease replacement uses staged verification and best-effort
-  recovery. Results distinguish active, installed, and target versions and
-  indicate when a shell restart is required.
 - PowerShell 7.4+ is the runtime target; unexecuted platform, provider, and
   successful AllUsers qualification remain documented limits.
 
@@ -53,14 +65,10 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
   lanes remain in place. Stable publishing moves both changelog and release
   notes. PSModuleUpdate references temporarily use `develop` during qualification;
   public module commands and installation behavior are unchanged.
-- Managed-module updates use native `Update-Module` without Force or an
-  automatic install fallback. The unmanaged opt-in uses exact-version native
-  `Install-Module`, with Force only for a target-directory collision.
-  Exact target/source, consent and restart requirements stay
-  in effect. Prerelease updates use native-compatible labels such as `preview03`;
-  dotted labels such as `preview.3` are not supported by the native installer.
-  Temporary repository setup also handles automatically registered defaults
-  without changing your repository settings.
+- The unmanaged opt-in uses exact-version native `Install-Module`, with Force
+  only for a target-directory collision. Exact target/source, consent and
+  restart requirements stay in effect. Managed-module updates still use native
+  `Update-Module` as introduced in 0.2.0.
 
 ### Fixed
 
@@ -73,18 +81,6 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 - Update checks now report `PMU.PackageNotFound` when the selected repository
   has no matching package. No update plan is returned, and PMU does not try
   another feed or expose raw provider diagnostics.
-- PMU now declares its qualified PSResourceGet 1.2.0 runtime dependency.
-- Linux updates no longer falsely reject a live approving process. Legacy
-  Linux repository receipts require
-  [authorized manual review](docs/architecture/RECOVERY.md#interrupted-repository-transport)
-  rather than automatic cleanup.
-- Contributor CI setup handles a missing Gallery registration and temporary
-  package download failures without changing the selected dependency versions.
-- Updates now request the exact selected version in the form accepted by the
-  download provider, including prereleases such as `0.1.1-preview01`.
-  Dependencies must still resolve successfully before installation can finish.
-- Update checks no longer fail merely because `en-US` or `resources` folders
-  coexist with a versioned module installation. Existing files are left intact.
 
 ## [0.2.0] - 2026-10-27
 

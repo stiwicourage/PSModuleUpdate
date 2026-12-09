@@ -1,7 +1,7 @@
 {
   "ProjectName": "PSModuleUpdate",
   "Description": "Generic self-update functionality for PowerShell modules.",
-  "Version": "0.3.1",
+  "Version": "1.0.0",
   "Preamble": [
     "Set-StrictMode -Version Latest",
     "$ErrorActionPreference = 'Stop'"
@@ -16,8 +16,15 @@
         "RequiredVersion": "1.2.0"
       }
     ],
-    "Tags": [],
-    "ProjectUri": ""
+    "Tags": [
+      "PowerShellGet",
+      "PSResourceGet",
+      "ModuleUpdate",
+      "Update",
+      "PackageManagement"
+    ],
+    "ProjectUri": "https://github.com/stiwicourage/PSModuleUpdate",
+    "LicenseUri": "https://github.com/stiwicourage/PSModuleUpdate/blob/main/LICENSE"
   },
   "Package": {
     "Types": [

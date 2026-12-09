@@ -1,0 +1,187 @@
+name: Bug report
+description: Report a reproducible problem in PSModuleUpdate.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        Please fill out the sections below so we can reproduce the issue quickly.
+        Do not include credentials, API keys or private repository contents.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe the problem.
+      placeholder: A short description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Share the smallest reliable reproduction you have.
+      placeholder: |
+        1. $module = Get-Module -ListAvailable -Name ExampleModule | Sort-Object Version -Descending | Select-Object -First 1
+        2. $update = Get-PSModuleUpdate -Module $module -Repository PSGallery
+        3. $update | Install-PSModuleUpdate
+        4. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: What happened instead?
+    validations:
+      required: true
+
+  - type: input
+    id: module-version
+    attributes:
+      label: PSModuleUpdate version
+      description: For example the output from `(Get-Module PSModuleUpdate).Version` and its prerelease label, if any.
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which cmdlet hit the issue?
+      options:
+        - Get-PSModuleUpdate
+        - Get-PSModuleUpdateTargetManifest
+        - Install-PSModuleUpdate
+        - Install-PSModuleUpdate -WhatIf
+        - Install-PSModuleUpdate -ReplaceUnmanagedInstallation
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: command
+    attributes:
+      label: Exact command
+      description: Share the exact command or pipeline that failed.
+      placeholder: $update | Install-PSModuleUpdate
+    validations:
+      required: true
+
+  - type: input
+    id: error-id
+    attributes:
+      label: Error ID
+      description: The `FullyQualifiedErrorId` or `PMU.*` error identifier, if any.
+      placeholder: PMU.UnsupportedInstallation
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output or logs
+      description: Paste console output, `$Error[0] | Format-List * -Force`, or the update plan. Remove sensitive values first.
+      render: shell
+
+  - type: input
+    id: target-module
+    attributes:
+      label: Target module and versions
+      description: The module being updated, its installed version and the planned target version.
+      placeholder: ExampleModule 1.2.0 -> 1.3.0
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: The repository used for discovery and installation, and whether it requires credentials.
+      placeholder: PSGallery / private feed with credentials
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-scope
+    attributes:
+      label: Target installation type
+      options:
+        - Managed (installed with Install-Module or Install-PSResource), CurrentUser scope
+        - Managed (installed with Install-Module or Install-PSResource), AllUsers scope
+        - Unmanaged (manually copied, no PSGetModuleInfo.xml)
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15.4 / Ubuntu 24.04 / Windows 11
+    validations:
+      required: true
+
+  - type: input
+    id: powershell
+    attributes:
+      label: PowerShell version
+      description: Output from `$PSVersionTable.PSVersion`. PSModuleUpdate requires 7.4 or later.
+      placeholder: 7.4.6
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: PSModuleUpdate installation method
+      options:
+        - Install-PSResource
+        - Install-Module
+        - Dependency through RequiredModules
+        - Manual import from source or dist
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Regression?
+      description: Did this work in an earlier version?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Add workarounds or anything else that may help.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submit checklist
+      options:
+        - label: I searched existing issues to avoid creating a duplicate.
+          required: true
+        - label: I included enough detail for someone else to reproduce the issue.
+          required: true
+        - label: I removed credentials and other sensitive values from the report.
+          required: true
+        - label: This is not a security vulnerability report.
+          required: true

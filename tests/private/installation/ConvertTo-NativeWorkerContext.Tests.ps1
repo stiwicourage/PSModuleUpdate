@@ -11,9 +11,7 @@ Describe 'ConvertTo-NativeWorkerContext' -Tag 'PMU', 'PMUWorkerContracts' {
         $script:modulePath = Join-Path $TestDrive 'PSModuleUpdate.psm1'
         $script:ownedRoot = Join-Path $TestDrive 'native-provider'
         $script:moduleRoot = Join-Path $TestDrive 'Modules'
-        Mock Get-Module {
-            [pscustomobject]@{ Path = $script:modulePath }
-        } -ParameterFilter { $Name -eq 'PSModuleUpdate' }
+        Mock Get-PMUModulePath { $script:modulePath }
         Mock Get-NativeProviderRoot { $script:ownedRoot }
         Mock Resolve-ModuleInstallationRoot { $script:moduleRoot }
         Mock Get-RepositoryProcessStart { 'parent-start-identity' }
@@ -39,20 +37,5 @@ Describe 'ConvertTo-NativeWorkerContext' -Tag 'PMU', 'PMUWorkerContracts' {
         $context.AlreadyInstalled | Should -BeTrue
         $context.Token.TransactionId | Should -BeExactly $operation.Journal.TransactionId
         $context.Snapshot.Source.Name | Should -BeExactly 'ApprovedFeed'
-    }
-
-    It 'rejects an unavailable built PMU module' {
-        Mock Get-Module {} -ParameterFilter { $Name -eq 'PSModuleUpdate' }
-        { ConvertTo-NativeWorkerContext $operation $snapshot $false } |
-            Should -Throw -ErrorId 'PMU.UnsupportedProviderBehavior'
-    }
-
-    It 'rejects ambiguous built PMU module instances' {
-        Mock Get-Module {
-            [pscustomobject]@{ Path = $script:modulePath }
-            [pscustomobject]@{ Path = $script:modulePath }
-        } -ParameterFilter { $Name -eq 'PSModuleUpdate' }
-        { ConvertTo-NativeWorkerContext $operation $snapshot $false } |
-            Should -Throw -ErrorId 'PMU.UnsupportedProviderBehavior'
     }
 }
