@@ -8,7 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Add the MIT `LICENSE` and complete package metadata in `project.json`:
+  gallery tags, `ProjectUri` and `LicenseUri`.
+
 ### Changed
+
+- Pin the shared `powershell-ci` test, security and publish workflows to
+  release `0.8.3` instead of `0.5.0` (grouped Dependabot updates #11, #12 and
+  #13). Local platform lanes and module behavior are unchanged.
+- Remove scaffold-only README sections, add installation instructions and keep
+  the contributor workflow guidance in `CONTRIBUTING.md`.
+- Trim 0.3.0 release notes that repeated 0.1.0 and 0.2.0 items, and summarize
+  0.3.1 in `RELEASE_NOTE.md`.
 
 ### Deprecated
 
