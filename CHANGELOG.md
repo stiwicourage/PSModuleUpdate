@@ -16,6 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Update plans now report the actual built module version (including any prerelease label, from `project.json`) in `PmuVersion` instead of the hardcoded `0.1.0-preview`; outside the built module it reports `unknown`.
+- Creating the live plan registry no longer records a handled `PmuLivePlans` variable error in `$Error`.
+
 ### Security
 
 ## [1.0.0] - 2026-12-09

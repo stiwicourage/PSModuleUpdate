@@ -4,7 +4,7 @@ function Get-PlanRuntimeField {
     [ordered]@{
         SchemaVersion = 1
         CreatedAtUtc = [datetime]::UtcNow
-        PmuVersion = '0.1.0-preview'
+        PmuVersion = Get-PMUVersion
         ProviderName = $Context.Provider.Name
         ProviderVersion = "$($Context.Provider.Version)"
         ModuleName = $Context.Reference.Name

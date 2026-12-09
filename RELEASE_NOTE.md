@@ -15,6 +15,8 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Fixed
 
+- Plans show the real PSModuleUpdate version, and no spurious `PmuLivePlans` error is logged.
+
 ### Security
 
 ## [1.0.0] - 2026-12-09
