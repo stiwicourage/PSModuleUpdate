@@ -21,6 +21,10 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Fixed
 
+- Updating a module through another module's self-update, such as
+  `nova update`, no longer fails with "requires the current built PMU module
+  instance".
+
 ### Security
 
 ## [0.3.1] - 2026-11-22

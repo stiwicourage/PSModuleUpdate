@@ -27,6 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Fix installation and manifest inspection failing with "requires the current
+  built PMU module instance" when PSModuleUpdate is imported by another module,
+  for example during `nova update`. PMU now resolves its own module path
+  through `Get-PMUModulePath` instead of a global `Get-Module` lookup.
+
 ### Security
 
 ## [0.3.1] - 2026-11-22
