@@ -6,8 +6,9 @@ BeforeAll {
 
         $moduleRoot = Join-Path $Directory 'PSModuleUpdate'
         $null = New-Item -ItemType Directory -Path $moduleRoot -Force
-        $functionSource = Get-Content -LiteralPath "$PSScriptRoot/../../../src/private/shared/Get-PMUVersion.ps1" -Raw
-        Set-Content -LiteralPath (Join-Path $moduleRoot 'PSModuleUpdate.psm1') -Value $functionSource
+        $sourcePath = (Resolve-Path -LiteralPath "$PSScriptRoot/../../../src/private/shared/Get-PMUVersion.ps1").Path
+        $escapedSourcePath = $sourcePath.Replace("'", "''")
+        Set-Content -LiteralPath (Join-Path $moduleRoot 'PSModuleUpdate.psm1') -Value ". '$escapedSourcePath'"
         $manifest = @{
             Path = Join-Path $moduleRoot 'PSModuleUpdate.psd1'
             RootModule = 'PSModuleUpdate.psm1'
