@@ -15,6 +15,8 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Fixed
 
+- Plans show the real PSModuleUpdate version, and no spurious `PmuLivePlans` error is logged.
+
 ### Security
 
 ## [1.0.0] - 2026-12-09
@@ -128,10 +130,3 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 - Same-base prerelease updates use staged verification, backups and recovery.
   Results distinguish active, installed and target versions and indicate when a
   restart is required.
-
-[Unreleased]: https://github.com/stiwicourage/PSModuleUpdate/compare/1.0.0...HEAD
-[1.0.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.1...1.0.0
-[0.3.1]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.0...0.3.1
-[0.3.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.2.0...0.3.0
-[0.2.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.1.0...0.2.0
-[0.1.0]: https://github.com/stiwicourage/PSModuleUpdate/releases/tag/0.1.0
