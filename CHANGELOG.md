@@ -14,6 +14,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Removed
 
+### Fixed
+
+### Security
+
+## [1.1.0] - 2026-12-14
+
+### Removed
+
 - Update documentation and remove obsolete files
   - Remove outdated architecture and integration documentation
   - Delete decision register and ownership recommendation files
@@ -23,8 +31,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Update plans now report the actual built module version (including any prerelease label, from `project.json`) in `PmuVersion` instead of the hardcoded `0.1.0-preview`; outside the built module it reports `unknown`.
 - Creating the live plan registry no longer records a handled `PmuLivePlans` variable error in `$Error`.
-
-### Security
 
 ## [1.0.0] - 2026-12-09
 
@@ -212,7 +218,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   so NovaModuleTools is discoverable for CI and changelog validation, with
   ownership-validated cleanup even after a failed consumer step.
 
-[Unreleased]: https://github.com/stiwicourage/PSModuleUpdate/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/stiwicourage/PSModuleUpdate/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.1...1.0.0
 [0.3.1]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/stiwicourage/PSModuleUpdate/compare/0.2.0...0.3.0
