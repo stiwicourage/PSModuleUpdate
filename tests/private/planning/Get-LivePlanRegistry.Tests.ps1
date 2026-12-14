@@ -7,4 +7,13 @@ Describe 'Get-LivePlanRegistry' -Tag 'PMU' {
         $first = Get-LivePlanRegistry
         [object]::ReferenceEquals($first, (Get-LivePlanRegistry)) | Should -BeTrue
     }
+
+    It 'creates the registry without recording an error in the session error list' {
+        Remove-Variable -Name PmuLivePlans -Scope Script -ErrorAction Ignore
+        $Error.Clear()
+
+        $null = Get-LivePlanRegistry
+
+        $Error.Count | Should -Be 0
+    }
 }

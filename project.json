@@ -1,7 +1,7 @@
 {
   "ProjectName": "PSModuleUpdate",
   "Description": "Generic self-update functionality for PowerShell modules.",
-  "Version": "1.0.0",
+  "Version": "1.0.1-preview",
   "Preamble": [
     "Set-StrictMode -Version Latest",
     "$ErrorActionPreference = 'Stop'"
